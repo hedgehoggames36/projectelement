@@ -1,41 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0b0e0b">
-    <title>my programs :p</title>
-    <link rel="icon" type="image/png" href="https://pagzmzxbxmrqokodswjg.supabase.co/storage/v1/object/public/raw-files/1796886491923-IMG_0069.png">
-    <link rel="shortcut icon" href="https://pagzmzxbxmrqokodswjg.supabase.co/storage/v1/object/public/raw-files/1796886491923-IMG_0069.png">
-    <link rel="apple-touch-icon" href="https://pagzmzxbxmrqokodswjg.supabase.co/storage/v1/object/public/raw-files/1796886491923-IMG_0069.png">
-    <meta property="og:title" content="my programs :p">
-    <meta property="og:image" content="https://pagzmzxbxmrqokodswjg.supabase.co/storage/v1/object/public/raw-files/1796886491923-IMG_0069.png">
-    <style>
-        * { box-sizing: border-box; }
-        html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #0b0e0b; }
-        iframe { display: block; width: 100%; height: 100%; height: 100dvh; border: 0; background: #0b0e0b; }
-        #error { display: none; min-height: 100%; padding: 32px; color: #e7eee7; background: #0b0e0b; font: 14px/1.6 Arial, sans-serif; }
-        #error a { color: #91e091; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e0b">
+  <title>my programs :p</title>
+  <link rel="icon" type="image/png" href="https://pagzmzxbxmrqokodswjg.supabase.co/storage/v1/object/public/raw-files/1796886491923-IMG_0069.png">
+  <link rel="apple-touch-icon" href="https://pagzmzxbxmrqokodswjg.supabase.co/storage/v1/object/public/raw-files/1796886491923-IMG_0069.png">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; background: #0b0e0b; color: #e7eee7; }
+    body { font: 14px/1.6 Arial, sans-serif; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; background: #0b0e0b; }
+    #status { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; background: #0b0e0b; }
+    #status a { color: #91e091; }
+    #status[hidden] { display: none; }
+  </style>
 </head>
 <body>
-    <iframe
-        id="site"
-        src="https://pagzmzxbxmrqokodswjg.supabase.co/functions/v1/raw-serve/612db12c-e0fe-445a-b418-53cb691f49a9"
-        title="my programs :p"
-        allow="clipboard-write"
-    ></iframe>
-    <div id="error">
-        <h2>Unable to load the website</h2>
-        <p>The website content could not be displayed. You can try opening it directly:</p>
-        <p><a href="https://pagzmzxbxmrqokodswjg.supabase.co/functions/v1/raw-serve/612db12c-e0fe-445a-b418-53cb691f49a9">Open the website</a></p>
-    </div>
-    <script>
-        const frame = document.getElementById("site");
-        frame.addEventListener("error", () => {
-            frame.style.display = "none";
-            document.getElementById("error").style.display = "block";
-        });
-    </script>
+  <div id="status">Loading website…</div>
+  <iframe id="site" title="my programs :p" hidden></iframe>
+  <script>
+    const endpoint = "https://pagzmzxbxmrqokodswjg.supabase.co/functions/v1/raw-serve/612db12c-e0fe-445a-b418-53cb691f49a9";
+    const status = document.getElementById("status");
+    const frame = document.getElementById("site");
+
+    async function loadSite() {
+      try {
+        const response = await fetch(endpoint, { cache: "no-store" });
+        if (!response.ok) throw new Error("The content server returned HTTP " + response.status + ".");
+        let html = await response.text();
+        html = html.replace(/^\s*```(?:html)?\s*/i, "").replace(/\s*```\s*$/, "");
+        if (!/<(?:!doctype\s+html|html|head|body)\b/i.test(html)) {
+          throw new Error("The content server did not return an HTML document.");
+        }
+        frame.srcdoc = html;
+        frame.hidden = false;
+        status.hidden = true;
+      } catch (error) {
+        status.innerHTML = "Couldn't load the website content.<br>" +
+          "The Supabase endpoint may be blocking browser requests (CORS).<br>" +
+          '<a href="' + endpoint + '" target="_blank" rel="noopener">Open the content directly</a>';
+        console.error("Website loader:", error);
+      }
+    }
+
+    loadSite();
+  </script>
 </body>
 </html>
