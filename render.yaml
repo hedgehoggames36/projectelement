@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: projectelement
+    runtime: static
+    repo: https://github.com/hedgehoggames36/projectelement
+    branch: main
+    buildCommand: >-
+      mkdir -p public && cp index.html IMG_0069.png favicon.ico favicon.svg favicon-96x96.png apple-touch-icon.png web-app-manifest-192x192.png web-app-manifest-512x512.png site.webmanifest public/
+    staticPublishPath: public
+    routes:
+      - type: redirect
+        source: /twu
+        destination: /TWU
+      - type: redirect
+        source: /tornado-watch-ultra
+        destination: /TWU
+      - type: redirect
+        source: /TW:U
+        destination: /TWU
