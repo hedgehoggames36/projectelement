@@ -1,0 +1,20 @@
+{
+  "name": "Project Element",
+  "short_name": "Project Element",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0e0b",
+  "theme_color": "#0b0e0b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}
