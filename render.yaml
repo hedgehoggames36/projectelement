@@ -10,10 +10,10 @@ services:
     routes:
       - type: redirect
         source: /twu
-        destination: /TWU
+        destination: /TWU/
       - type: redirect
         source: /tornado-watch-ultra
-        destination: /TWU
+        destination: /TWU/
       - type: redirect
         source: /TW:U
-        destination: /TWU
+        destination: /TWU/
